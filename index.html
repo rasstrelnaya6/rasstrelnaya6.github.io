@@ -7,10 +7,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#191a17"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Расстрельная № 6">
 <link rel="canonical" href="https://rasstrelnaya6.github.io/">
-<meta name="description" content="Все пришли сами. Мешает только бюрократия.">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Расстрельная № 6">
-<meta property="og:description" content="Все пришли сами. Мешает только бюрократия.">
 <meta property="og:url" content="https://rasstrelnaya6.github.io/">
 <meta property="og:image" content="https://rasstrelnaya6.github.io/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -389,21 +387,21 @@ const FIRST=['docs','ammo','smile','','panem',''],MID=[0,1,0,1,0,1],WON=[0,1,1,1
 const NOSMILE=['Улыбаться не умею, зато есть наличные. Без сдачи.','Я наличными. Улыбаться? Это как?','Можно картой? Улыбка у меня уже четыре года не работает.','Улыбаться? Молодой человек, я на расстрел, а не на вечеринку.'];
 const SOUR=['Это я и улыбался.','Я улыбаюсь. Внутри.','Шире не открывается.','Я с десятого года так улыбаюсь.'];
 const AGAIN=['Это опять я. Бумаги те же, но новая надежда!','Я уже был, вы меня завернули. Соскучились?','Снова здравствуйте. Я в коридоре подумал и решил настоять.','Это я. С утра стою, уже почти родной.'];
-const PAY={ok:300,no:300,err:-700,nowhy:-400,vip:-2000,norm:500,clean:300,fast:200,less:-400,over:-800,first:1000},
-SOFT={err:-400,nowhy:-200,vip:-700,less:-200,over:-300},BRIBE=[[500]];
+const PAY={ok:300,no:300,err:-300,nowhy:-200,vip:-1000,norm:300,clean:0,fast:100,less:-200,over:-500,first:1000},
+SOFT={err:-200,nowhy:-100,vip:-700,less:-100,over:-300},BRIBE=[[500]];
 const RISK={500:.12,1000:.17,1500:.2,2000:.22,2500:.25,3000:.25,5000:.3},RISKMAX=.45,RISKFINE=1.5,
 GRIPE=['Сотрудник грубил','Хлопнул печатью в оскорбительной форме','Жевал на рабочем месте','Не представился и не показал бейдж','Смотрел с осуждением','Отказал без объяснения причин','Не проявил новогоднего настроения'];
-const DECK={good:[2,1,1,1,3],cash:[[500],[500],[500],[500],[500,500],[2000]],lv:[1,1,1,1,1,2,2,2,2,2,2,3,3,3]};
+const DECK={good:[2,1,1,1,3],cash:[[500],[500],[500],[500],[500],[1000]],lv:[1,1,1,1,1,2,2,2,2,2,2,3,3,3]};
 const LEVELS={photo:[1],num:[1,3],name:[2],ammo:[1],fee:[1,2],smile:[1,2],bank:[1,2,3],vote:[1,2,3],fluo:[1,2],clean:[1,2]};
-const GUESTS=3,START=64,START2=78,START3=83,rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),rub=n=>String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g,'\u202f')+'\u00a0₽';
+const GUESTS=3,START=108,START2=98,START3=102,rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),rub=n=>String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g,'\u202f')+'\u00a0₽';
 const SHOP=[
-{t:'Подкупить охранника',p:600,f:()=>rnd(2,5),d:'Вперед на 2–5 мест'},
-{t:'Конверт в регистратуру',p:1000,f:()=>5,d:'Вперед на 5 мест'},
+{t:'Подкупить охранника',p:600,f:()=>rnd(3,5),d:'Вперед на 3–5 мест'},
+{t:'Конверт в регистратуру',p:1000,f:()=>6,d:'Вперед на 6 мест'},
 {t:'Выкупить место у бабушки',p:1500,f:()=>8,d:'Вперед на 8 мест'},
-{t:'Отправить экскурсию на елку',p:2000,f:()=>11,d:'Вперед на 11 мест'},
-{t:'Хвалить окно № 6',p:2300,f:()=>rnd(6,16),d:'Вперед на 6–16 мест'},
-{t:'Купить талон у перекупщика',p:2700,f:()=>Math.random()<.75?16:0,d:'Вперед на 16 мест, если не липа'},
-{t:'Тариф «Комфорт»: без очереди',p:3000,f:()=>15,d:'Вперед на 15 мест'}];
+{t:'Отправить экскурсию на елку',p:2000,f:()=>10,d:'Вперед на 10 мест'},
+{t:'Хвалить окно № 6',p:2300,f:()=>rnd(5,14),d:'Вперед на 5–14 мест'},
+{t:'Купить талон у перекупщика',p:2700,f:()=>Math.random()<.75?14:0,d:'Вперед на 14 мест, если не липа'},
+{t:'Тариф «Комфорт»: без очереди',p:3000,f:()=>13,d:'Вперед на 13 мест'}];
 const FEM=[1,2,5,6,9,13],CHAT=[
 ['Я тут с прошлого года стою. Часа четыре.'],['Кто последний? Я за мужчиной с елкой.'],['Мне бы до одиннадцати успеть. У меня салаты.','f'],['Мандарин будете? Все равно пропадут.'],
 ['А после расстрела больничный дают?'],['Меня жена на час отпустила.','m'],['Вас тут не стояло. И не лежало.','f'],['За кредитом дольше стоял.','m'],['Не толкайтесь, всех расстреляют.'],
@@ -431,7 +429,8 @@ const hrs=n=>n===1?'1 час':n<5?n+' часа':n+' часов',TIME=[
 ['Я в топе очереди! Первый раз в жизни в топе.'],['Прямо мурашки. Лучший день в году!']],
 SHUTQ=['Полночь. Как закрыто? А жить кто будет?','Ну все, до следующего января. Живем.','Опять не успели. Пойду салат доедать.','Закрыли? У меня же на завтра ничего нет.','Второе января? У меня на него планов нет.','Говорили же, раньше занимать надо.'];
 const LESSON={err:'Стоп, тут ошибка: X. Надо ткнуть в нее и отказать.',nowhy:'Бумаги были в порядке, ошибок нет. Надо было расстрелять.',mark:'Отказали верно, тут X. Но сначала ткните в саму ошибку, иначе отказ не засчитают.'};
-const $=i=>document.getElementById(i),cv=$('c'),AT=new Image(),HOUR=165,HOUR2=140,TRAIN=120;let g=cv.getContext('2d');
+const $=i=>document.getElementById(i),cv=$('c'),AT=new Image(),HOUR=165,HOUR2=150,TRAIN=120,GRACE=10;
+let g=cv.getContext('2d');
 g.imageSmoothingEnabled=false;
 const S={seed:Math.floor(Math.random()*400),pocket:0,scene:'title',money:PAY.first,place:START,hour:0,quota:0,log:[],marks:new Set(),time:0,run:0,taken:0,sound:1,tut:0,seen:{},game:1,easy:1,won:0,laws:[...FIRST],back:[],vips:{},shot:0,ref:0,bribe:0,risk:0,gripes:0,why:[],gripe:0,plan:0,slip:0,done:0,pure:0};
 const train=()=>S.easy&&S.hour===0,hour=()=>train()?TRAIN:S.easy?HOUR:HOUR2,pay=k=>S.easy&&SOFT[k]||PAY[k],start=()=>S.easy?START:S.won?START3:START2;
@@ -602,7 +601,7 @@ if(!N){for(const d of[-.5,-.5]){step(d);await wait(170)}await wait(450);snd.bad(
 const t0=clk(),T=Math.max(700,N*105);for(let i=1;i<=2*N;i++){step(-.5);const w=t0+T*i/(2*N)-clk();if(w>0)await wait(w)}PP=n;hudPlace(PP);S.walk=0}
 function steam(){const c=$('steam');if(!wideUI()||$('desk').hidden)return;const x=c.getContext('2d');x.clearRect(0,0,16,16);for(let i=0;i<3;i++)for(let y=0;y<13;y++){const a=(1-y/13)*.0+(y/13)*.34;if((y+tick+i*4>>1)%7<4){x.fillStyle=`rgba(240,235,220,${a})`;x.fillRect(4+i*4+Math.round(Math.sin((y+tick*.6)/2.6+i*2)*1.3),y+2,1,1)}}}
 setInterval(()=>{if(AT.complete&&!document.hidden&&!halt){draw();if(tick%2)steam()}},80);
-let last=clk();setInterval(()=>{if(halt)return;const n=clk(),d=Math.min(.5,(n-last)/1000);last=n;if(S.run&&!busy&&!S.tut&&!document.hidden&&S.time<hour()){const t=Math.floor(S.time/.6);S.time=Math.min(hour(),S.time+d);if(late()&&Math.floor(S.time/.6)!==t)snd.tick(t%2)}if(S.jump){if(!$('tear').disabled&&!$('fax').hidden)$('tear').click();if(S.tut===9)$('cb').click();else if(S.tut)tut(0)}if(S.run&&S.time>=hour()&&!busy)timeUp()},100);
+let last=clk();setInterval(()=>{if(halt)return;const n=clk(),d=Math.min(.5,(n-last)/1000);last=n;if(S.run&&!busy&&V)V.seen=(V.seen||0)+d;if(S.run&&!S.tut&&!document.hidden&&S.time<hour()){const t=Math.floor(S.time/.6);S.time=Math.min(hour(),S.time+d);if(late()&&Math.floor(S.time/.6)!==t)snd.tick(t%2)}if(S.jump){if(!$('tear').disabled&&!$('fax').hidden)$('tear').click();if(S.tut===9)$('cb').click();else if(S.tut)tut(0)}if(S.run&&S.time>=hour()&&!busy&&(S.jump||!V||V.seen>=GRACE))timeUp()},100);
 const even=k=>{const v=Math.max(1,Math.round(k*U*dpr))/(U*dpr);return Math.abs(v/k-1)>.06?k:v},inUI=c=>!wideUI()&&(!c.isConnected||c.closest('#ui'));
 function put(c,k){const p=POS[k],s=+(c.dataset.k||3),q=inUI(c)?even(s):s;c.width=p[2];c.height=p[3];c.style.width=p[2]*q+'px';c.style.height=p[3]*q+'px';c.dataset.p=k;c.getContext('2d').drawImage(AT,p[0],p[1],p[2],p[3],0,0,p[2],p[3])}
 function hudPlace(p){$('place').textContent=$('place2').textContent=Math.round(p)+'-й';$('dotme').style.left=`calc((100% - 18px)*${Math.max(0,Math.min(1,(start()-p)/(start()-1)))})`}
@@ -677,8 +676,8 @@ $('cash').onclick=()=>{if(busy||!V||V.took)return;V.took=1;S.taken+=V.cash;S.poc
 const GR={ok:'Расстреляны по правилам',err:'Расстреляны с ошибкой',no:'Отказано по делу',nowhy:'Отказано не по делу',vip:'Отказано человеку сверху'};
 function judge(ok){const p=V.p,e=p.err,T=train(),L=(k,m,why)=>{const bad=m<0;S.log.push({k,m:T&&bad?0:m,why});return bad};
 if(V.took)S.hand.push(NOTE.replace('N ₽',rub(V.cash)).replace('W',p.gen));
-if(ok){S.shot++;S.dead.push(V.id);S.quota++;const over=!T&&S.quota>3,ray=!p.vip&&has('panem')&&(ok===2)!==p.pan,bad=!p.vip&&(e||ray);S.done++;if(bad)S.slip=1;if(bad)L('err',pay('err'),e?e.s:p.pan?'Панем без лазера':'лазер Дистрикту');else if(!over)L('ok',PAY.ok);if(over)S.over++;return bad}
-S.ref++;S.done++;if(p.vip||(e?!e.f.some(f=>S.marks.has(f)):S.quota<3))S.slip=1;if(p.vip)return L('vip',pay('vip'));S.back.push(V.id);
+if(ok){S.shot++;S.dead.push(V.id);S.quota++;const over=!T&&S.quota>3,ray=!p.vip&&has('panem')&&(ok===2)!==p.pan,bad=!p.vip&&(e||ray);S.done++;if(bad)S.slip++;if(bad)L('err',pay('err'),e?e.s:p.pan?'Панем без лазера':'лазер Дистрикту');else if(!over)L('ok',PAY.ok);if(over)S.over++;return bad}
+S.ref++;S.done++;if(p.vip||(e?!e.f.some(f=>S.marks.has(f)):S.quota<3))S.slip++;if(p.vip)return L('vip',pay('vip'));S.back.push(V.id);
 if(!e)return L('nowhy',pay('nowhy'));
 if(e.f.some(f=>S.marks.has(f)))return L('no',PAY.no);
 return L('nowhy',pay('nowhy'),'ошибка не отмечена')}
@@ -718,7 +717,7 @@ else if(o.err)p.err=breakLaw(o.err,p,word,o.lv);
 if(o.cash){p.notes=o.cash;p.cash=o.cash.reduce((a,x)=>a+x,0);p.hi=b.br;p.mad=b.mad.replace('N',rub(p.cash))}return p}
 function call(){if(pool.length)return[pool.pop(),0];if(S.back.length)return[S.back.shift(),1];const u=mix(Object.keys(PEOPLE).filter(k=>!PEOPLE[k].vip&&!S.now.includes(k)));return[u[0],0]}
 function order(plan){for(;;){const a=mix(['ammo','fee','smile',any(SWAP),'vote','panem']),L=plan.map((n,h)=>h?n?a.pop():'':'docs'),i=L.indexOf('fee'),j=L.indexOf('smile'),p=L.indexOf('panem');if((j<0||i>=0&&i<j)&&(p<0||p>=PANEM))return L}}
-function newGame(){S.dead=[];S.place=PP=start();S.pure=0;S.seen={};S.laws=S.easy?[...FIRST]:order(S.won?WON:MID);S.plan=S.easy?0:deal();
+function newGame(){S.dead=[];S.place=PP=start();S.miss=S.flaw=S.lost=S.shift=0;S.seen={};S.laws=S.easy?[...FIRST]:order(S.won?WON:MID);S.plan=S.easy?0:deal();
 pool=mix(Object.keys(PEOPLE).filter(k=>!PEOPLE[k].vip));S.back=[];S.shot=S.ref=S.bribe=S.risk=S.gripes=0;S.why=[];S.grid=[];S.stat=STAT0();S.warn=S.demo=S.chk=0;
 const when=mix([0,1,2,3,4,5].slice(S.easy?1:0)).slice(0,GUESTS),who=mix(Object.keys(PEOPLE).filter(k=>PEOPLE[k].vip));S.vips=[0,1,2,3,4,5].map(h=>when.includes(h)?who.pop():0)}
 function deal(){const good=[2,...mix(DECK.good)],n=good.map(()=>1),cash=mix(DECK.cash),two=any([1,2,3,4,5].filter(i=>good[i]===1));n[two]=2;n[any([0,1,2,3,4,5].filter(i=>i!==two))]=0;
@@ -751,14 +750,14 @@ let devQ=0;document.addEventListener('keydown',e=>{if(e.code!=='KeyQ'||!e.shiftK
 $('skip').onclick=()=>{if(S.scene!=='work'||S.jump)return;S.jump=1;take(null);S.time=hour()};
 function result(){if(S.jump){S.jump=0;S.chk=1;tut(0);speak('');V=null;if(S.hour<5){S.hour++;S.place=Math.max(2,S.place-11);S.run=0;return void startHour()}}
 beacon('hour-'+(S.hour+1),`Закончили ${S.hour+1}-й час`);if(!W5.shut){W5.shut=1;snd.slam()}S.run=0;S.scene='close';const q=S.quota;
-const rows=[];for(const k in GR){const a=S.log.filter(x=>x.k===k);if(a.length)rows.push({n:GR[k],c:a.length,m:a.reduce((t,x)=>t+x.m,0),why:[...new Set(a.map(x=>x.why).filter(Boolean))].join(', ')})}
+S.shift++;S.flaw+=S.slip;S.lost+=S.who.length-S.done;if(!train())S.miss+=S.slip;const rows=[];for(const k in GR){const a=S.log.filter(x=>x.k===k);if(a.length)rows.push({n:GR[k],c:a.length,m:a.reduce((t,x)=>t+x.m,0),why:[...new Set(a.map(x=>x.why).filter(Boolean))].join(', ')})}
 if(!train())rows.push(q===3?{n:'Норма выполнена',c:'3 из 3',m:PAY.norm,sep:1}:q<3?{n:'Недострел',c:`${q} из 3`,m:pay('less'),sep:1}:{n:'Перестрел',c:`${q} из 3`,m:pay('over')*S.over,sep:1});
-if(!S.easy&&!S.slip&&S.done===S.who.length){S.pure++;rows.push({n:'Безошибочный час',c:'',why:'премия за внимательность',m:PAY.clean})}
+if(!S.easy&&!S.slip&&S.done===S.who.length){if(PAY.clean)rows.push({n:'Безошибочный час',c:'',why:'премия за внимательность',m:PAY.clean})}
 if(!train()&&S.done===S.who.length&&S.time<hour()*LATE&&S.log.filter(x=>x.m<0).length+S.over<=1)rows.push({n:'За скорость',c:'',why:'приняли всех заранее',m:PAY.fast});
 if(S.gripe)rows.push({n:'Жалоба '+S.gripe.who,c:'',why:`«${S.gripe.why}»`,m:S.gripe.m});
 const tot=rows.reduce((a,x)=>a+x.m,0),real=tot+S.taken;S.bribe+=S.taken;S.money+=tot;hud();pop();const f=m=>(m>0?'+':m<0?'−':'')+rub(m),end=S.hour>=5;
 sheet(`<h2>${BILL}</h2><p class="mut">${HH(S.hour)}–${HH(S.hour+1)}</p>${rows.map(x=>`<div class="gr${x.sep?' sep':''}"><span>${x.n}${x.why?`<i>${x.why}</i>`:''}</span><em>${x.c}</em><b class="${x.m<0?'r':x.m?'g':''}">${f(x.m)}</b></div>`).join('')}<div class="tot"><b>За час</b><b class="${S.taken?'cut':''}">${f(tot)}</b></div>${S.taken?`<div class="hand"><p class="real">${f(real)}</p>${S.hand.map(t=>`<p>${t}</p>`).join('')}</div>`:''}<button class="main" id="go">Закрыть окошко</button>`);
-snd.cash();$('go').onclick=async()=>{if(S.money<0){if(S.warn)return finFired();await scold()}shut(end)}}
+snd.cash();$('go').onclick=async()=>{if(S.money<0){if(S.warn&&S.miss>FEW)return finFired();await scold()}shut(end)}}
 async function slide(on){const e=$('sheet'),d=wideUI()?'translateX(115%)':'translateY(108%)',a=[{transform:d},{transform:'none'}];e.inert=!on;snd.paper();const m=e.animate(on?a:a.reverse(),{duration:320,easing:on?'cubic-bezier(.2,.8,.3,1)':'ease-in',fill:'forwards'});await m.finished;if(!on)e.hidden=true;e.inert=false;m.cancel()}
 const deskOff=on=>{$('desk').classList.toggle('off',!!on);$('desk').inert=!!on};
 async function pokeLamp(off){const w=wideUI(),out=w?176:132+M,[on,near,k]=w?[146,148,6]:[119,121,Math.max(3,Math.ceil((13+M)/6))];
@@ -778,13 +777,15 @@ if(t>.2){const k=(now/90|0)%4;heroAt(q<1?k:0,Math.round(door-1+(L+46-door)*(t-.2
 const s=q*7|0;if(s!==st){st=s;snd.step()}
 if(q<1)requestAnimationFrame(f);else{moving=0;S.scene=to?'break':'close';sh=to?0:144;res()}};requestAnimationFrame(f)})}
 const seats=n=>n+(n%10===1&&n%100!==11?' место':n%10>1&&n%10<5&&(n%100<10||n%100>20)?' места':' мест');
-async function brk(end){S.quota=0;said.clear();S.vis=[];PP=S.place;let rec='';const sold={},shop=pickShop(),ace=end&&S.pure===6&&S.place>1,went=ace?S.place-1:Math.min(rnd(3,7),S.place-1);
+const FEW=3,LOST=6,good=()=>S.shift===6&&S.miss<=FEW&&S.lost<=LOST,help=()=>Math.max(0,Math.round(.8*(S.place-start()*(1-.85*(S.hour+1)/6))));
+async function brk(end){S.quota=0;said.clear();S.vis=[];PP=S.place;let rec='';const sold={},shop=pickShop(),ace=end&&good()&&S.place>1,went=ace?S.place-1:Math.min(rnd(3,7)+help(),S.place-1);
 const r=()=>{hud();const win=S.place<=1&&!S.walk;sheet(`${rec}<h2>${win?'Ваша очередь':'Как продвинуться в очереди'}</h2>${win?'':shop.map((s,i)=>`<button class="shop" data-i="${i}" ${i in sold||S.money<s.p||S.walk?'disabled':''}><span><b>${s.t}</b><i${i in sold?` class="got${sold[i]?'':' bad'}"`:''}>${i in sold?sold[i]?`Продвинулись на ${seats(sold[i])}`:'Талон липовый, вы на том же месте':s.d}</i></span><em>${i in sold?'Готово':rub(s.p)}</em></button>`).join('')}<button class="main" id="go" ${S.walk?'disabled':''}>${win?'Войти':end?'Ждать до закрытия':'Вернуться в окошко'}</button>`,1);
 document.querySelectorAll('.shop').forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,s=shop[i],n=Math.min(s.f(),S.place-1);S.money-=s.p;S.stat.spent+=s.p;sold[i]=n;S.place-=n;snd.cash();S.walk=1;r();hudPlace(PP);pop();await wait(250);await walkTo(S.place);r()});
-const mine=S.brkT={};$('go').onclick=()=>{S.brkT=0;if(S.place<=1)return finWin();if(end)return finLose();return back()};
+const mine=S.brkT={};$('go').onclick=async()=>{S.brkT=0;if(S.place<=1)return finWin();if(!end)return back();
+const n=1+Math.max(1,Math.round((S.place-1)/2));if(n<S.place){S.place=n;S.walk=1;r();hudPlace(PP);await walkTo(n);await wait(500)}return finLose()};
 if(end&&S.place>1&&!S.walk&&!shop.some((s,i)=>!(i in sold)&&S.money>=s.p))wait(4500).then(()=>{if(S.brkT===mine&&S.scene==='break')$('go').click()})};
 S.place-=went;PP=S.place;S.walk=0;await pan(1);S.scene='break';chatter();hud();hudPlace(PP);
-rec=`<div class="rec"><span>Пока вас не было</span><b>${ace?'Шесть часов без единой ошибки. Лучшего сотрудника пропускают без очереди.':`Очередь продвинулась на ${seats(went)}`}</b></div>`;r();await slide(1)}
+rec=`<div class="rec"><span>Пока вас не было</span><b>${ace?S.flaw?'Почти без ошибок. Хорошего сотрудника пропускают без очереди.':'Шесть часов без единой ошибки. Лучшего сотрудника пропускают без очереди.':`Очередь продвинулась на ${seats(went)}`}</b></div>`;r();await slide(1)}
 function again(){S.game++;if(!S.demo)S.easy=0;Object.assign(S,{money:PAY.first,hour:0,pocket:0,seed:rnd(0,400)});title()}
 const KEY='ras6',WONKEY='ras6won',victory=()=>{S.won=1;try{localStorage.setItem(WONKEY,1)}catch(e){}},played=()=>{try{localStorage.setItem(KEY,1)}catch(e){}};try{if(localStorage.getItem(KEY))S.easy=0;if(localStorage.getItem(WONKEY))S.won=1}catch(e){}
 function title(){S.scene='title';chatT++;$('chat').hidden=true;ambient(0);$('desk').hidden=true;$('bar').hidden=true;bigQ=mkQ(36,MG);newGame();startScreen(()=>{snd.stamp();startHour()},`<div class="chk"><span>Для проверки: какая это игра</span><div class="sw"><button type="button" data-e="1">Первая</button><button type="button" data-e="0">Обычная</button><button type="button" data-e="2">После победы</button></div><span>и с какого часа начать</span>${[0,1,2,3,4,5].map(i=>`<button type="button" data-k="${i}">${HH(i)}</button>`).join('')}<span>посмотреть концовку</span><div class="sw"><button type="button" data-f0="fired">Уволен</button><button type="button" data-f0="lose">Не успел</button><button type="button" data-f0="win">Успел</button></div></div>`);const on=()=>{au();ambient(1);if(!mu)music(1)};const sw=document.querySelectorAll('[data-e]'),show=()=>sw.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===(S.easy?1:S.won?2:0)));show();sw.forEach(b=>b.onclick=()=>{S.easy=+(b.dataset.e==='1');S.won=+(b.dataset.e==='2');newGame();show();au();snd.pick()});document.querySelectorAll('.chk [data-k]').forEach(b=>b.onclick=()=>{on();S.chk=1;S.hour=+b.dataset.k;S.place=start()-(S.easy?13:14)*S.hour;snd.stamp();startHour()});document.querySelectorAll('[data-f0]').forEach(b=>b.onclick=()=>{on();snd.stamp();preview(b.dataset.f0)})}
