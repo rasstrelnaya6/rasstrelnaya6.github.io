@@ -97,8 +97,8 @@ h2{margin:0;font-size:30px;line-height:33px}p{margin:8px 0 0}.big{font-size:21px
 .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid #24211c;padding-top:8px;font-size:20px}.tot b:last-child{font-size:30px;line-height:32px}
 .hand{font:600 23px/25px Caveat,'Segoe Script','Bradley Hand',cursive;color:#2c4a8a;margin:10px 4px 0;transform:rotate(-1.6deg);transform-origin:0 0}.hand p{margin:0}.sep{border-top:2px dashed #8e2f27}.row i em{font-style:normal;font-weight:700}
 .wide #sheet.bill{padding:12px 18px;width:410px;left:410px;bottom:14px}.wide .bill h2{font-size:25px;line-height:27px}.wide .bill .mut{margin:0 0 5px}.wide .bill .row{padding:3px 0;line-height:17px}.wide .bill .row i{font-size:14px;line-height:15px}.wide .bill .main{height:44px;margin-top:9px}.wide .bill .tot{padding-top:4px}.wide .hand{margin-top:6px}.wide .gr{padding:6px 0}
-#sheet.low{max-height:420px;padding:8px 16px 10px}#sheet.low h2{font-size:25px;line-height:28px}#sheet.low .main{height:46px;margin-top:8px}#sheet.low .shop{padding:4px 6px 4px 12px;min-height:46px}#sheet.low .rec{border-bottom:3px dashed #a89c80;padding-bottom:7px;margin-bottom:7px}.rec span{display:block;font-size:14px;line-height:17px;color:#6b6250}.rec b{display:block;font-size:19px;line-height:23px}#sheet.low .rec p{margin:2px 0 0;font-size:15px;line-height:18px}
-.shop{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:#23231f;color:#e8dfc9;padding:6px 12px;margin-top:6px}.shop b,.shop i,.shop u{display:block;font-style:normal;text-decoration:none}.shop b{font-size:17px;line-height:20px}.shop i{font-size:14px;line-height:17px;color:#b5ad9a}.shop u{font-size:14px;line-height:17px;color:#e0b86c}.shop em{font-style:normal;font-weight:700;padding:0 9px;white-space:nowrap;background:#9c3329;color:#fff4e0;min-width:62px;line-height:38px;text-align:center;flex:none}.shop:disabled{opacity:.68}.shop:disabled:has(.got){opacity:.85}.shop .got.bad{color:#ff9d7d}.shop:disabled:has(.bad){opacity:1}.shop i.got{color:#a5dc8c}
+#sheet.low{max-height:420px;padding:8px 16px 10px}#sheet.low h2{font-size:25px;line-height:28px}#sheet.low .main{height:46px;margin-top:8px}#sheet.low .shop{padding:4px 6px 4px 12px;min-height:46px}#sheet .lim{margin:0 0 2px;color:#5c5546;font-size:16px;line-height:20px}#sheet.low .rec{border-bottom:3px dashed #a89c80;padding-bottom:7px;margin-bottom:7px}.rec span{display:block;font-size:14px;line-height:17px;color:#6b6250}.rec b{display:block;font-size:19px;line-height:23px}#sheet.low .rec p{margin:2px 0 0;font-size:15px;line-height:18px}
+.shop{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:#23231f;color:#e8dfc9;padding:6px 12px;margin-top:6px}.shop b,.shop i,.shop u{display:block;font-style:normal;text-decoration:none}.shop b{font-size:17px;line-height:20px}.shop i{font-size:14px;line-height:17px;color:#b5ad9a}.shop u{font-size:14px;line-height:17px;color:#e0b86c}.shop em{font-style:normal;font-weight:700;padding:0 9px;white-space:nowrap;background:#9c3329;color:#fff4e0;min-width:62px;line-height:38px;text-align:center;flex:none}.shop:disabled{opacity:.68}.shop:disabled:has(.got){opacity:.85}.shop i.got{color:#a5dc8c}.shop.roll:disabled{opacity:1}.shop.roll span:first-child{flex:1}.shop.roll i{display:flex;align-items:center;gap:8px;height:17px}.shop.roll i span{display:flex;gap:1px;flex:1;height:10px}.shop.roll s{flex:1;background:#4b483f}.shop.roll s.was{background:#8a6d35}.shop.roll s.on{background:#ffd76a}.shop.roll i b{min-width:22px;font-size:17px;line-height:17px;text-align:right;color:#fff4e0}.shop.roll i b.low{color:#ff9d7d}.shop.roll i b.top{color:#a5dc8c}
 #fax{position:absolute;left:0;top:57px;width:390px;height:787px;background:#191a17b0;z-index:5}
 #slot{position:absolute;left:44px;right:86px;bottom:104px;height:560px;overflow:hidden}
 #paper{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 22px;background:#f6f1e2;color:#2a2622;font-size:18px;line-height:23px;border-top:3px dashed #c9bfa4}#paper h2{font-size:16px;line-height:20px;color:#8e2f27;margin-bottom:8px}
@@ -387,21 +387,17 @@ const FIRST=['docs','ammo','smile','','panem',''],MID=[0,1,0,1,0,1],WON=[0,1,1,1
 const NOSMILE=['Улыбаться не умею, зато есть наличные. Без сдачи.','Я наличными. Улыбаться? Это как?','Можно картой? Улыбка у меня уже четыре года не работает.','Улыбаться? Молодой человек, я на расстрел, а не на вечеринку.'];
 const SOUR=['Это я и улыбался.','Я улыбаюсь. Внутри.','Шире не открывается.','Я с десятого года так улыбаюсь.'];
 const AGAIN=['Это опять я. Бумаги те же, но новая надежда!','Я уже был, вы меня завернули. Соскучились?','Снова здравствуйте. Я в коридоре подумал и решил настоять.','Это я. С утра стою, уже почти родной.'];
-const PAY={ok:300,no:300,err:-300,nowhy:-200,vip:-1000,norm:300,clean:0,fast:100,less:-200,over:-500,first:1000},
-SOFT={err:-200,nowhy:-100,vip:-700,less:-100,over:-300},BRIBE=[[500]];
-const RISK={500:.12,1000:.17,1500:.2,2000:.22,2500:.25,3000:.25,5000:.3},RISKMAX=.45,RISKFINE=1.5,
+const PAY={ok:300,no:300,err:-200,nowhy:-100,vip:-700,norm:300,clean:200,fast:200,less:-100,over:-300,first:1000},
+SOFT={err:-100,nowhy:0,vip:-300,less:0,over:-100},BRIBE=[[500],[1000]];
+const RISK={500:.06,1000:.12,1500:.2,2000:.3},RISKMAX=.45,RISKFINE=1.5,
 GRIPE=['Сотрудник грубил','Хлопнул печатью в оскорбительной форме','Жевал на рабочем месте','Не представился и не показал бейдж','Смотрел с осуждением','Отказал без объяснения причин','Не проявил новогоднего настроения'];
-const DECK={good:[2,1,1,1,3],cash:[[500],[500],[500],[500],[500],[1000]],lv:[1,1,1,1,1,2,2,2,2,2,2,3,3,3]};
+const DECK={good:[2,1,1,1,3],cash:[[500],[1000],[1000,500],[2000]],tips:4,lv:[1,1,1,1,1,2,2,2,2,2,2,3,3,3]};
 const LEVELS={photo:[1],num:[1,3],name:[2],ammo:[1],fee:[1,2],smile:[1,2],bank:[1,2,3],vote:[1,2,3],fluo:[1,2],clean:[1,2]};
-const GUESTS=3,START=108,START2=98,START3=102,rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),rub=n=>String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g,'\u202f')+'\u00a0₽';
+const GUESTS=3,START=103,START2=82,START3=80,rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),rub=n=>String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g,'\u202f')+'\u00a0₽';
 const SHOP=[
-{t:'Подкупить охранника',p:600,f:()=>rnd(3,5),d:'Вперед на 3–5 мест'},
-{t:'Конверт в регистратуру',p:1000,f:()=>6,d:'Вперед на 6 мест'},
-{t:'Выкупить место у бабушки',p:1500,f:()=>8,d:'Вперед на 8 мест'},
-{t:'Отправить экскурсию на елку',p:2000,f:()=>10,d:'Вперед на 10 мест'},
-{t:'Хвалить окно № 6',p:2300,f:()=>rnd(5,14),d:'Вперед на 5–14 мест'},
-{t:'Купить талон у перекупщика',p:2700,f:()=>Math.random()<.75?14:0,d:'Вперед на 14 мест, если не липа'},
-{t:'Тариф «Комфорт»: без очереди',p:3000,f:()=>13,d:'Вперед на 13 мест'}];
+{p:800,a:6,b:6,t:['Конверт в регистратуру','Выкупить место у бабушки']},
+{p:1200,a:8,b:12,t:['Подкупить охранника','Отправить экскурсию на елку']},
+{p:1800,a:11,b:20,t:['Хвалить окно № 6','Купить талон у перекупщика','Тариф «Комфорт»: без очереди']}];
 const FEM=[1,2,5,6,9,13],CHAT=[
 ['Я тут с прошлого года стою. Часа четыре.'],['Кто последний? Я за мужчиной с елкой.'],['Мне бы до одиннадцати успеть. У меня салаты.','f'],['Мандарин будете? Все равно пропадут.'],
 ['А после расстрела больничный дают?'],['Меня жена на час отпустила.','m'],['Вас тут не стояло. И не лежало.','f'],['За кредитом дольше стоял.','m'],['Не толкайтесь, всех расстреляют.'],
@@ -429,11 +425,11 @@ const hrs=n=>n===1?'1 час':n<5?n+' часа':n+' часов',TIME=[
 ['Я в топе очереди! Первый раз в жизни в топе.'],['Прямо мурашки. Лучший день в году!']],
 SHUTQ=['Полночь. Как закрыто? А жить кто будет?','Ну все, до следующего января. Живем.','Опять не успели. Пойду салат доедать.','Закрыли? У меня же на завтра ничего нет.','Второе января? У меня на него планов нет.','Говорили же, раньше занимать надо.'];
 const LESSON={err:'Стоп, тут ошибка: X. Надо ткнуть в нее и отказать.',nowhy:'Бумаги были в порядке, ошибок нет. Надо было расстрелять.',mark:'Отказали верно, тут X. Но сначала ткните в саму ошибку, иначе отказ не засчитают.'};
-const $=i=>document.getElementById(i),cv=$('c'),AT=new Image(),HOUR=165,HOUR2=150,TRAIN=120,GRACE=10;
+const $=i=>document.getElementById(i),cv=$('c'),AT=new Image(),HOUR=155,HOUR2=140,TRAIN=120,GRACE=10;
 let g=cv.getContext('2d');
 g.imageSmoothingEnabled=false;
 const S={seed:Math.floor(Math.random()*400),pocket:0,scene:'title',money:PAY.first,place:START,hour:0,quota:0,log:[],marks:new Set(),time:0,run:0,taken:0,sound:1,tut:0,seen:{},game:1,easy:1,won:0,laws:[...FIRST],back:[],vips:{},shot:0,ref:0,bribe:0,risk:0,gripes:0,why:[],gripe:0,plan:0,slip:0,done:0,pure:0};
-const train=()=>S.easy&&S.hour===0,hour=()=>train()?TRAIN:S.easy?HOUR:HOUR2,pay=k=>S.easy&&SOFT[k]||PAY[k],start=()=>S.easy?START:S.won?START3:START2;
+const train=()=>S.easy&&S.hour===0,hour=()=>train()?TRAIN:S.easy?HOUR:HOUR2,pay=k=>(S.easy?SOFT[k]:null)??PAY[k],start=()=>S.easy?START:S.won?START3:START2;
 const has=k=>S.laws.slice(0,S.hour+1).includes(k),SLIPS=['bank','fluo','clean','vote'],slips=()=>S.laws.slice(0,S.hour+1).filter(k=>SLIPS.includes(k));
 let V=null,busy=1,tick=0,PP=START,hold=null,sh=0,handY=null;
 let halt=0,lost=0,held=[];const why=new Set();
@@ -597,7 +593,6 @@ function phrase(k,f){const n=5-S.hour,r=Math.random();let a;if(!n)a=SHUTQ;else i
 let b=a.filter(t=>!said.has(t));if(!b.length&&n){b=[...TIME[k],...JOY[k],...CHAT.filter(c=>!c[1]).map(c=>c[0])].filter(t=>!said.has(t))}if(!b.length){said.clear();b=a}const t=any(b);said.add(t);return t}
 let chatT=0,said=new Set();async function chatter(){let first=1;const my=++chatT;const el=$('chat');while(my===chatT&&S.scene==='break'){await wait(first?1800:rnd(5000,10000));first=0;if(my!==chatT||S.scene!=='break')break;if(S.walk||!S.vis||!S.vis.length){first=1;continue}const p=S.vis[rnd(0,S.vis.length-1)],f=FEM.includes(p[0]),raw=phrase(p[0],f),t=raw.replace('N',hrs(5-S.hour).replace(/^1 /,''));S.hop=JOY[p[0]].includes(raw)?p[0]:-1;el.textContent=t;el.hidden=false;const cx=(p[1]+20)*3,w=el.offsetWidth;const m=3*M,L=p[1]<45?Math.max(6-m,Math.min(134-w,cx-w/2)):Math.min(384+m-w,Math.max(256,cx-w/2));el.style.left=L+'px';el.style.setProperty('--t',Math.max(10,Math.min(w-22,cx-L-6))+'px');el.style.top=(wideUI()?84:69)*3-el.offsetHeight-4+'px';const v=mkVoice(f?'f':'m',f?rnd(180,240):rnd(88,130),.45);for(const ch of t.toLowerCase()){if(my!==chatT||S.walk)break;if(v)VOW[ch]?v.vow(ch):/[а-я]/.test(ch)?v.con(ch):v.rest();await wait(38)}v&&v.end();for(let q=0;q<22&&my===chatT&&!S.walk;q++)await wait(100);el.hidden=true;S.hop=-1}el.hidden=true;S.hop=-1}
 async function walkTo(n){S.walk=S.cheer=1;const N=PP-n,step=d=>{PP+=d;if(PP%1===0){snd.tyk(PP);if(amb)farStep(.02,.1);hudPlace(PP)}if(!moving){tick--;draw()}};
-if(!N){for(const d of[-.5,-.5]){step(d);await wait(170)}await wait(450);snd.bad();for(const d of[.5,.5]){step(d);await wait(170)}S.cheer=0}
 const t0=clk(),T=Math.max(700,N*105);for(let i=1;i<=2*N;i++){step(-.5);const w=t0+T*i/(2*N)-clk();if(w>0)await wait(w)}PP=n;hudPlace(PP);S.walk=0}
 function steam(){const c=$('steam');if(!wideUI()||$('desk').hidden)return;const x=c.getContext('2d');x.clearRect(0,0,16,16);for(let i=0;i<3;i++)for(let y=0;y<13;y++){const a=(1-y/13)*.0+(y/13)*.34;if((y+tick+i*4>>1)%7<4){x.fillStyle=`rgba(240,235,220,${a})`;x.fillRect(4+i*4+Math.round(Math.sin((y+tick*.6)/2.6+i*2)*1.3),y+2,1,1)}}}
 setInterval(()=>{if(AT.complete&&!document.hidden&&!halt){draw();if(tick%2)steam()}},80);
@@ -674,7 +669,7 @@ function notes(N){const c=$('cash').querySelector('canvas'),x=c.getContext('2d')
 const LAT={а:'A',б:'B',в:'V',г:'G',д:'D',е:'E',ж:'ZH',з:'Z',и:'I',й:'I',к:'K',л:'L',м:'M',н:'N',о:'O',п:'P',р:'R',с:'S',т:'T',у:'U',ф:'F',х:'KH',ц:'TS',ч:'CH',ш:'SH',щ:'SHCH',ъ:'',ы:'Y',ь:'',э:'E',ю:'IU',я:'IA'},lat=t=>[...t.toLowerCase()].map(c=>LAT[c]??c).join('');
 $('cash').onclick=()=>{if(busy||!V||V.took)return;V.took=1;S.taken+=V.cash;S.pocket+=V.cash;S.money+=V.cash;$('cash').hidden=true;snd.cash();hud();pop()};
 const GR={ok:'Расстреляны по правилам',err:'Расстреляны с ошибкой',no:'Отказано по делу',nowhy:'Отказано не по делу',vip:'Отказано человеку сверху'};
-function judge(ok){const p=V.p,e=p.err,T=train(),L=(k,m,why)=>{const bad=m<0;S.log.push({k,m:T&&bad?0:m,why});return bad};
+function judge(ok){const p=V.p,e=p.err,T=train(),L=(k,m,why)=>{const bad=k!=='ok'&&k!=='no';S.log.push({k,m:T&&bad?0:m,why});return bad};
 if(V.took)S.hand.push(NOTE.replace('N ₽',rub(V.cash)).replace('W',p.gen));
 if(ok){S.shot++;S.dead.push(V.id);S.quota++;const over=!T&&S.quota>3,ray=!p.vip&&has('panem')&&(ok===2)!==p.pan,bad=!p.vip&&(e||ray);S.done++;if(bad)S.slip++;if(bad)L('err',pay('err'),e?e.s:p.pan?'Панем без лазера':'лазер Дистрикту');else if(!over)L('ok',PAY.ok);if(over)S.over++;return bad}
 S.ref++;S.done++;if(p.vip||(e?!e.f.some(f=>S.marks.has(f)):S.quota<3))S.slip++;if(p.vip)return L('vip',pay('vip'));S.back.push(V.id);
@@ -698,7 +693,7 @@ if(bad&&!T)await fax('<h2>Вам замечание</h2><p class="big">Запе�
 if(!ok)await cheat(v);
 S.time>=hour()?result():next()}
 async function cheat(v){if(!v.took)return;S.risk=Math.min(RISKMAX,S.risk+RISK[v.p.cash]);
-if(Math.random()>=S.risk){const m=$('mag');magN++;$('mc').innerHTML='';$('mt').textContent='Шанс жалобы повышен';$('ms').textContent='';m.hidden=true;void m.offsetWidth;m.hidden=false;snd.bad();await wait(1900);m.hidden=true;return}
+if(Math.random()>=S.risk){const m=$('mag');magN++;$('mc').innerHTML='';$('mt').textContent=RISK[v.p.cash]<.1?'Шанс жалобы немного повышен':RISK[v.p.cash]<.25?'Шанс жалобы повышен':'Шанс жалобы сильно повышен';$('ms').textContent='';m.hidden=true;void m.offsetWidth;m.hidden=false;snd.bad();await wait(1900);m.hidden=true;return}
 if(!S.why.length)S.why=mix(GRIPE);S.risk=0;S.gripes++;S.gripe={who:(v.p.sex==='жен.'?'гражданки ':'гражданина ')+v.p.gen,why:S.why.pop(),m:-v.p.cash*RISKFINE};
 await fax('<h2>Жалоба</h2><p class="big">На вас поступила жалоба. Вскрыть в конце часа.</p>')}
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a},any=a=>a[rnd(0,a.length-1)];let pool=[];
@@ -717,10 +712,10 @@ else if(o.err)p.err=breakLaw(o.err,p,word,o.lv);
 if(o.cash){p.notes=o.cash;p.cash=o.cash.reduce((a,x)=>a+x,0);p.hi=b.br;p.mad=b.mad.replace('N',rub(p.cash))}return p}
 function call(){if(pool.length)return[pool.pop(),0];if(S.back.length)return[S.back.shift(),1];const u=mix(Object.keys(PEOPLE).filter(k=>!PEOPLE[k].vip&&!S.now.includes(k)));return[u[0],0]}
 function order(plan){for(;;){const a=mix(['ammo','fee','smile',any(SWAP),'vote','panem']),L=plan.map((n,h)=>h?n?a.pop():'':'docs'),i=L.indexOf('fee'),j=L.indexOf('smile'),p=L.indexOf('panem');if((j<0||i>=0&&i<j)&&(p<0||p>=PANEM))return L}}
-function newGame(){S.dead=[];S.place=PP=start();S.miss=S.flaw=S.lost=S.shift=0;S.seen={};S.laws=S.easy?[...FIRST]:order(S.won?WON:MID);S.plan=S.easy?0:deal();
+function newGame(){S.dead=[];S.place=PP=start();S.miss=0;S.tips=mix([2,3,4,5]).slice(0,2);S.seen={};S.laws=S.easy?[...FIRST]:order(S.won?WON:MID);S.plan=S.easy?0:deal();
 pool=mix(Object.keys(PEOPLE).filter(k=>!PEOPLE[k].vip));S.back=[];S.shot=S.ref=S.bribe=S.risk=S.gripes=0;S.why=[];S.grid=[];S.stat=STAT0();S.warn=S.demo=S.chk=0;
 const when=mix([0,1,2,3,4,5].slice(S.easy?1:0)).slice(0,GUESTS),who=mix(Object.keys(PEOPLE).filter(k=>PEOPLE[k].vip));S.vips=[0,1,2,3,4,5].map(h=>when.includes(h)?who.pop():0)}
-function deal(){const good=[2,...mix(DECK.good)],n=good.map(()=>1),cash=mix(DECK.cash),two=any([1,2,3,4,5].filter(i=>good[i]===1));n[two]=2;n[any([0,1,2,3,4,5].filter(i=>i!==two))]=0;
+function deal(){const good=[2,...mix(DECK.good)],n=good.map(()=>1),cash=mix([...Array(DECK.tips).fill().map(()=>any(DECK.cash)),0,0]),two=any([1,2,3,4,5].filter(i=>good[i]===1));n[two]=2;n[any([0,1,2,3,4,5].filter(i=>i!==two))]=0;
 let best,min=1/0;for(let t=0;t<1500;t++){const d=mix(DECK.lv),lv=good.map(g=>d.splice(0,4-g)),c=(a,b,l)=>lv.slice(a,b).flat().filter(x=>x===l).length;let bad=0;
 lv.forEach((a,h)=>{const L=LEVELS[S.laws[h]];if(L&&(SLIPS.includes(S.laws[h])?!a.includes(2):!a.some(x=>x<3&&L.includes(x))))bad+=100});
 bad+=c(0,2,3)*100+Math.max(0,c(0,2,2)-c(0,2,1)+1)*3+Math.abs(c(4,6,1)-1)*10+Math.max(0,c(2,4,3)-1)*4+Math.max(0,c(2,4,1)-c(2,4,2))*2;
@@ -736,28 +731,28 @@ function early(W,nw){const i=nw?W.findIndex(p=>p.ek===nw):-1;if(i>2){const j=any
 function compose(h){if(!S.easy)return composeDeck(h);const nw=S.laws[h],E=mix(['num','name','photo']),past=S.laws.slice(0,h).filter(k=>k&&k!=='panem'&&k!=='docs'),fresh=nw==='panem'?E[0]:nw||(past.length?any(past):E[0]),old=mix([E[0],E[1],...past]),vip=!h?0:S.vips[h],no=rnd(12,60);let L;S.now=[];
 L=h?mix([...Array(vip?2:3).fill(0),fresh,Math.random()<.6?fresh:old[0]]):[0,E[0],...mix([0,0,E[1]])];
 const bad=h<2?[]:L.map((e,i)=>e&&(h||i>1)?i:-1).filter(i=>i>=0),b=bad.length&&(h||Math.random()<.5)?any(bad):-1,pans=mix([true,false,true,false,true]);
-const W=L.map((e,i)=>{const[id,again]=call();S.now.push(id);return visitor(id,{err:e,no:no+i,again,plain:!h,pan:pans[i],cash:i===b?any(BRIBE):0})});
+const W=L.map((e,i)=>{const[id,again]=call();S.now.push(id);return visitor(id,{err:e,no:no+i,again,plain:!h,pan:pans[i],cash:i===b&&S.tips.includes(h)?any(BRIBE):0})});
 if(vip)W.splice(rnd(h?1:2,4),0,visitor(vip,{err:any(E),no:vip==='cat'?1:no+5,vip:1}));return early(W,nw)}
-const pickShop=()=>[SHOP[0],...mix(SHOP.slice(1)).slice(0,3)].sort((a,b)=>a.p-b.p);
+const pickShop=()=>SHOP.map(s=>({...s,t:any(s.t)}));
 let idx=0;function next(){const w=S.who;!S.jump&&idx<w.length?enter(w[idx++]):result()}
 async function timeUp(){W5.shut=1;snd.slam();busy=1;lock(true);take(null);tab(0);S.run=0;$('docs').classList.remove('in');away();const v=V;v.items=0;v.led=0;v.pose=0;S.back.push(v.id);await speak(v.p.late,960);await leave(v,-6);if(v.took)S.hand.push(NOTE.replace('N ₽',rub(v.p.cash)).replace('W',v.p.gen));await cheat(v);result()}
 function sheet(h,low){$('sheet').className=low?'low':'';$('sheet').innerHTML=h;$('sheet').hidden=false;fitSheet();$('sheet').scrollTop=0}
 async function startHour(){$('sheet').hidden=true;S.time=0;S.quota=0;S.log=[];S.hand=[];{const t=has('panem');$('s2').hidden=!t;$('stamps').classList.toggle('tri',t)}S.who=compose(S.hour);S.taken=0;S.over=0;S.gripe=0;S.slip=S.done=0;idx=0;V=null;hud();$('bar').hidden=false;S.scene='open';sh=144;W5.shut=0;W5.bl=33;fill5();W5.q.forEach(c=>c.x-=30);chatT++;$('chat').hidden=true;ambient(1);$('desk').hidden=false;lampOff=0;deskOff(0);laws();tab(0);lock(true);await wait(200);
 while(sh>0){sh=Math.max(0,sh-9);handY=sh>8?21+sh-6:null;if(sh%18===0)snd.rattle();await wait(38)}handY=null;S.scene='work';const o=LAWS[S.laws[S.hour]],vp=S.who.find(p=>p.vip);
-await wait(350);if(o&&(train()||o!==LAWS.docs))await fax(`<h2>Закон с ${HH(S.hour)}</h2><p class="big">${o.t}</p><p>${o.d}</p>`);
+await wait(350);if(!S.easy&&!S.hour)await fax('<h2>Напоминание</h2><p class="big">Второй шанс был только в первой игре.</p><p>Закончите час с долгом, уволим сразу.</p>');if(o&&(train()||o!==LAWS.docs))await fax(`<h2>Закон с ${HH(S.hour)}</h2><p class="big">${o.t}</p><p>${o.d}</p>`);
 if(vp)await fax(`<h2>Сверху</h2><p class="big">${warn(vp.vip)}</p>`);if(!train())await mag();S.run=1;next()}
 let devQ=0;document.addEventListener('keydown',e=>{if(e.code!=='KeyQ'||!e.shiftKey||e.ctrlKey||e.metaKey||e.altKey){if(e.key!=='Shift')devQ=0;return}if(e.repeat)return;if(++devQ===4){devQ=0;document.body.classList.toggle('dev')}});document.addEventListener('keyup',e=>{if(e.key==='Shift')devQ=0});
 $('skip').onclick=()=>{if(S.scene!=='work'||S.jump)return;S.jump=1;take(null);S.time=hour()};
 function result(){if(S.jump){S.jump=0;S.chk=1;tut(0);speak('');V=null;if(S.hour<5){S.hour++;S.place=Math.max(2,S.place-11);S.run=0;return void startHour()}}
-beacon('hour-'+(S.hour+1),`Закончили ${S.hour+1}-й час`);if(!W5.shut){W5.shut=1;snd.slam()}S.run=0;S.scene='close';const q=S.quota;
-S.shift++;S.flaw+=S.slip;S.lost+=S.who.length-S.done;if(!train())S.miss+=S.slip;const rows=[];for(const k in GR){const a=S.log.filter(x=>x.k===k);if(a.length)rows.push({n:GR[k],c:a.length,m:a.reduce((t,x)=>t+x.m,0),why:[...new Set(a.map(x=>x.why).filter(Boolean))].join(', ')})}
+beacon('hour-'+(S.hour+1),`Закончили ${S.hour+1}-й час`);if(!W5.shut){W5.shut=1;snd.slam()}S.run=0;S.scene='close';if(!train())S.miss+=S.slip;const q=S.quota;
+const rows=[];for(const k in GR){const a=S.log.filter(x=>x.k===k);if(a.length)rows.push({n:GR[k],c:a.length,m:a.reduce((t,x)=>t+x.m,0),why:[...new Set(a.map(x=>x.why).filter(Boolean))].join(', ')})}
 if(!train())rows.push(q===3?{n:'Норма выполнена',c:'3 из 3',m:PAY.norm,sep:1}:q<3?{n:'Недострел',c:`${q} из 3`,m:pay('less'),sep:1}:{n:'Перестрел',c:`${q} из 3`,m:pay('over')*S.over,sep:1});
 if(!S.easy&&!S.slip&&S.done===S.who.length){if(PAY.clean)rows.push({n:'Безошибочный час',c:'',why:'премия за внимательность',m:PAY.clean})}
 if(!train()&&S.done===S.who.length&&S.time<hour()*LATE&&S.log.filter(x=>x.m<0).length+S.over<=1)rows.push({n:'За скорость',c:'',why:'приняли всех заранее',m:PAY.fast});
 if(S.gripe)rows.push({n:'Жалоба '+S.gripe.who,c:'',why:`«${S.gripe.why}»`,m:S.gripe.m});
 const tot=rows.reduce((a,x)=>a+x.m,0),real=tot+S.taken;S.bribe+=S.taken;S.money+=tot;hud();pop();const f=m=>(m>0?'+':m<0?'−':'')+rub(m),end=S.hour>=5;
 sheet(`<h2>${BILL}</h2><p class="mut">${HH(S.hour)}–${HH(S.hour+1)}</p>${rows.map(x=>`<div class="gr${x.sep?' sep':''}"><span>${x.n}${x.why?`<i>${x.why}</i>`:''}</span><em>${x.c}</em><b class="${x.m<0?'r':x.m?'g':''}">${f(x.m)}</b></div>`).join('')}<div class="tot"><b>За час</b><b class="${S.taken?'cut':''}">${f(tot)}</b></div>${S.taken?`<div class="hand"><p class="real">${f(real)}</p>${S.hand.map(t=>`<p>${t}</p>`).join('')}</div>`:''}<button class="main" id="go">Закрыть окошко</button>`);
-snd.cash();$('go').onclick=async()=>{if(S.money<0){if(S.warn&&S.miss>FEW)return finFired();await scold()}shut(end)}}
+snd.cash();$('go').onclick=async()=>{if(S.money<0){if(S.warn||!S.easy)return finFired();await scold()}shut(end)}}
 async function slide(on){const e=$('sheet'),d=wideUI()?'translateX(115%)':'translateY(108%)',a=[{transform:d},{transform:'none'}];e.inert=!on;snd.paper();const m=e.animate(on?a:a.reverse(),{duration:320,easing:on?'cubic-bezier(.2,.8,.3,1)':'ease-in',fill:'forwards'});await m.finished;if(!on)e.hidden=true;e.inert=false;m.cancel()}
 const deskOff=on=>{$('desk').classList.toggle('off',!!on);$('desk').inert=!!on};
 async function pokeLamp(off){const w=wideUI(),out=w?176:132+M,[on,near,k]=w?[146,148,6]:[119,121,Math.max(3,Math.ceil((13+M)/6))];
@@ -777,15 +772,21 @@ if(t>.2){const k=(now/90|0)%4;heroAt(q<1?k:0,Math.round(door-1+(L+46-door)*(t-.2
 const s=q*7|0;if(s!==st){st=s;snd.step()}
 if(q<1)requestAnimationFrame(f);else{moving=0;S.scene=to?'break':'close';sh=to?0:144;res()}};requestAnimationFrame(f)})}
 const seats=n=>n+(n%10===1&&n%100!==11?' место':n%10>1&&n%10<5&&(n%100<10||n%100>20)?' места':' мест');
-const FEW=3,LOST=6,good=()=>S.shift===6&&S.miss<=FEW&&S.lost<=LOST,help=()=>Math.max(0,Math.round(.8*(S.place-start()*(1-.85*(S.hour+1)/6))));
-async function brk(end){S.quota=0;said.clear();S.vis=[];PP=S.place;let rec='';const sold={},shop=pickShop(),ace=end&&good()&&S.place>1,went=ace?S.place-1:Math.min(rnd(3,7)+help(),S.place-1);
-const r=()=>{hud();const win=S.place<=1&&!S.walk;sheet(`${rec}<h2>${win?'Ваша очередь':'Как продвинуться в очереди'}</h2>${win?'':shop.map((s,i)=>`<button class="shop" data-i="${i}" ${i in sold||S.money<s.p||S.walk?'disabled':''}><span><b>${s.t}</b><i${i in sold?` class="got${sold[i]?'':' bad'}"`:''}>${i in sold?sold[i]?`Продвинулись на ${seats(sold[i])}`:'Талон липовый, вы на том же месте':s.d}</i></span><em>${i in sold?'Готово':rub(s.p)}</em></button>`).join('')}<button class="main" id="go" ${S.walk?'disabled':''}>${win?'Войти':end?'Ждать до закрытия':'Вернуться в окошко'}</button>`,1);
-document.querySelectorAll('.shop').forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,s=shop[i],n=Math.min(s.f(),S.place-1);S.money-=s.p;S.stat.spent+=s.p;sold[i]=n;S.place-=n;snd.cash();S.walk=1;r();hudPlace(PP);pop();await wait(250);await walkTo(S.place);r()});
-const mine=S.brkT={};$('go').onclick=async()=>{S.brkT=0;if(S.place<=1)return finWin();if(!end)return back();
-const n=1+Math.max(1,Math.round((S.place-1)/2));if(n<S.place){S.place=n;S.walk=1;r();hudPlace(PP);await walkTo(n);await wait(500)}return finLose()};
-if(end&&S.place>1&&!S.walk&&!shop.some((s,i)=>!(i in sold)&&S.money>=s.p))wait(4500).then(()=>{if(S.brkT===mine&&S.scene==='break')$('go').click()})};
+const LIM=2;
+const FEW=3;
+function queueMoves(){if(!S.easy)return rnd(3,7);let buy=0;SHOP.forEach((x,i)=>SHOP.forEach((y,j)=>{if(j>=i&&(i===j?x.p:x.p+y.p)<=S.money)buy=Math.max(buy,((x.a+x.b)+(i===j?0:y.a+y.b))/2)}));
+const line=START*(1-(S.hour+1)/6)+(S.miss<=FEW?-6:4);return Math.max(3,Math.min(10,Math.round(S.place-buy-line)+rnd(-1,1)))}
+async function roll(b,s,v){const i=b.querySelector('i'),N=s.b-s.a+1;b.classList.add('roll');i.innerHTML=`<span>${Array(N).fill('<s></s>').join('')}</span><b></b>`;const c=[...i.querySelectorAll('s')],num=i.lastChild,show=k=>{c.forEach((e,j)=>e.className=j===k?'on':j<k?'was':'');num.textContent=s.a+k;snd.tyk(k)};
+const P=2*(N-1),end=v-s.a,steps=Math.max(16,Math.min(30,P)),at=k=>{const m=((k%P)+P)%P;return m<N?m:P-m};for(let k=steps;k>=0;k--){show(at(end+k));await wait(38+Math.pow(1-k/steps,3)*190)}
+const q=(v-s.a)/(N-1);num.className=q<.34?'low':'top';q<.34?snd.bad():snd.paid();await wait(800)}
+async function brk(end){S.quota=0;said.clear();S.vis=[];PP=S.place;let rec='';const sold={},shop=pickShop(),went=Math.min(queueMoves(),S.place-1),full=()=>Object.keys(sold).length>=LIM;
+const r=()=>{hud();const win=S.place<=1&&!S.walk;sheet(`${rec}<h2>${win?'Ваша очередь':'Как продвинуться в очереди'}</h2>${win?'':`<p class="lim">${full()?'Больше в этот перерыв нельзя':`За перерыв можно ${Object.keys(sold).length?'еще один раз':'два раза'}`}</p>`}${win?'':shop.map((s,i)=>`<button class="shop" data-i="${i}" ${i in sold||full()||S.money<s.p||S.walk?'disabled':''}><span><b>${s.t}</b><i${i in sold?' class="got"':''}>${i in sold?`Продвинулись на ${seats(sold[i])}`:s.a===s.b?`Вперед на ${seats(s.a)}`:`Вперед на ${s.a}–${seats(s.b)}`}</i></span><em>${i in sold?'Готово':rub(s.p)}</em></button>`).join('')}<button class="main" id="go" ${S.walk?'disabled':''}>${win?'Войти':end?'Ждать до закрытия':'Вернуться в окошко'}</button>`,1);
+document.querySelectorAll('.shop').forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,s=shop[i],v=rnd(s.a,s.b),n=Math.min(v,S.place-1);S.money-=s.p;S.stat.spent+=s.p;snd.cash();S.walk=1;hud();hudPlace(PP);pop();
+document.querySelectorAll('.shop,#go').forEach(e=>e.disabled=true);if(s.a<s.b)await roll(b,s,v);sold[i]=n;S.place-=n;r();hudPlace(PP);await wait(250);await walkTo(S.place);r()});
+const mine=S.brkT={};$('go').onclick=()=>{S.brkT=0;if(S.place<=1)return finWin();if(end)return finLose();return back()};
+if(end&&S.place>1&&!S.walk&&(full()||!shop.some((s,i)=>!(i in sold)&&S.money>=s.p)))wait(4500).then(()=>{if(S.brkT===mine&&S.scene==='break')$('go').click()})};
 S.place-=went;PP=S.place;S.walk=0;await pan(1);S.scene='break';chatter();hud();hudPlace(PP);
-rec=`<div class="rec"><span>Пока вас не было</span><b>${ace?S.flaw?'Почти без ошибок. Хорошего сотрудника пропускают без очереди.':'Шесть часов без единой ошибки. Лучшего сотрудника пропускают без очереди.':`Очередь продвинулась на ${seats(went)}`}</b></div>`;r();await slide(1)}
+rec=`<div class="rec"><span>Пока вас не было</span><b>Очередь продвинулась на ${seats(went)}</b></div>`;r();await slide(1)}
 function again(){S.game++;if(!S.demo)S.easy=0;Object.assign(S,{money:PAY.first,hour:0,pocket:0,seed:rnd(0,400)});title()}
 const KEY='ras6',WONKEY='ras6won',victory=()=>{S.won=1;try{localStorage.setItem(WONKEY,1)}catch(e){}},played=()=>{try{localStorage.setItem(KEY,1)}catch(e){}};try{if(localStorage.getItem(KEY))S.easy=0;if(localStorage.getItem(WONKEY))S.won=1}catch(e){}
 function title(){S.scene='title';chatT++;$('chat').hidden=true;ambient(0);$('desk').hidden=true;$('bar').hidden=true;bigQ=mkQ(36,MG);newGame();startScreen(()=>{snd.stamp();startHour()},`<div class="chk"><span>Для проверки: какая это игра</span><div class="sw"><button type="button" data-e="1">Первая</button><button type="button" data-e="0">Обычная</button><button type="button" data-e="2">После победы</button></div><span>и с какого часа начать</span>${[0,1,2,3,4,5].map(i=>`<button type="button" data-k="${i}">${HH(i)}</button>`).join('')}<span>посмотреть концовку</span><div class="sw"><button type="button" data-f0="fired">Уволен</button><button type="button" data-f0="lose">Не успел</button><button type="button" data-f0="win">Успел</button></div></div>`);const on=()=>{au();ambient(1);if(!mu)music(1)};const sw=document.querySelectorAll('[data-e]'),show=()=>sw.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===(S.easy?1:S.won?2:0)));show();sw.forEach(b=>b.onclick=()=>{S.easy=+(b.dataset.e==='1');S.won=+(b.dataset.e==='2');newGame();show();au();snd.pick()});document.querySelectorAll('.chk [data-k]').forEach(b=>b.onclick=()=>{on();S.chk=1;S.hour=+b.dataset.k;S.place=start()-(S.easy?13:14)*S.hour;snd.stamp();startHour()});document.querySelectorAll('[data-f0]').forEach(b=>b.onclick=()=>{on();snd.stamp();preview(b.dataset.f0)})}
@@ -937,7 +938,7 @@ await d.animate([{transform:`translate(${from.left-b.left}px,${from.top-b.top}px
 async look(done){R=null;onLook=done;$('fmsg').textContent='';await fonts();$('fin').className='solid';$('fin').hidden=false;setEdit(true)}}})();
 const placeRow=()=>['Место в очереди',[S.place+'-й',S.place+'-я']];
 function finish(){if(!S.demo)played();$('sheet').hidden=true;chatT++;$('chat').hidden=true}
-async function scold(){const d=-S.money;S.warn=1;$('sheet').hidden=true;$('desk').hidden=false;tab(0);lock(true);await wait(250);await fax(`<h2>Вам выговор</h2><p class="big">Долг ${rub(d)} прощаем один раз.</p><p>В следующий раз уволим.</p>`);S.money=0;hud();pop()}
+async function scold(){const d=-S.money;S.warn=1;$('sheet').hidden=true;$('desk').hidden=false;tab(0);lock(true);await wait(250);await fax(`<h2>Вам выговор</h2><p class="big">Долг ${rub(d)} прощаем: это ваша первая игра.</p><p>Второй шанс дают только в ней и только один раз. Дальше за долг увольняем сразу.</p>`);S.money=0;hud();pop()}
 async function finFired(){const debt=-S.money;finish();$('desk').hidden=false;tab(0);lock(true);const p=DOC.make('fired',[['Причина','долг '+rub(debt)],placeRow()]);
 await wait(1100);await fax(`<h2>Уведомление</h2><p class="big">Вы уволены.</p><p>Причина: долг ${rub(debt)}. Окно освободите до следующего посетителя.</p>`);
 const from=await faxDoc(await p);music(0);ambient(0);snd.tear();$('fax').hidden=true;$('desk').classList.remove('bare');$('paper').classList.remove('pic');S.scene='close';await DOC.fly(from,()=>{S.d={x:999,go:0,open:0};S.scene='door';lampOff=1;deskOff(1)})}
